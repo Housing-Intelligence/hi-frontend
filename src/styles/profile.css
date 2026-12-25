@@ -1,4 +1,3 @@
-
 /* =========================================
    Profile Page
 ========================================= */
@@ -10,24 +9,27 @@
   font-family: inherit;
 }
 
+/* Header */
+
 .profile-header {
   padding: 28px 48px 26px;
   border-bottom: 1px solid #e8edf5;
-  background: #ffffff;
+  background: #fff;
 }
 
 .profile-back-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
   padding: 7px 0;
   border: none;
   background: transparent;
   color: #64748b;
-  font-family: inherit;
+  font: inherit;
   font-size: 13px;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
 
 .profile-back-button:hover {
@@ -39,6 +41,7 @@
   color: #172554;
   font-size: 25px;
   font-weight: 700;
+  letter-spacing: -0.4px;
 }
 
 .profile-header p {
@@ -48,32 +51,33 @@
   line-height: 1.6;
 }
 
-/* Profile Content */
+/* Content */
 
 .profile-content {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
-  padding: 36px 32px;
+  padding: 36px 32px 48px;
 }
 
-/* Profile Sections */
+/* Sections */
 
 .profile-section {
-  padding: 24px;
+  padding: 26px;
   border: 1px solid #e8edf5;
   border-radius: 12px;
-  background: #ffffff;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.025);
 }
 
 .profile-section-heading {
   display: flex;
   align-items: center;
   gap: 13px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .profile-section-icon {
@@ -118,7 +122,159 @@
   line-height: 1.7;
 }
 
-/* Profile Actions */
+/* =========================================
+   Profile Form
+========================================= */
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.profile-form input,
+.profile-form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-form input:hover,
+.profile-form select:hover {
+  border-color: #b8c5d8;
+}
+
+.profile-form input:focus,
+.profile-form select:focus {
+  border-color: #6385f5;
+  box-shadow: 0 0 0 3px rgba(49, 94, 245, 0.1);
+}
+
+.profile-form input::placeholder {
+  color: #a0aabd;
+}
+
+.profile-form h3 {
+  margin: 8px 0 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #edf0f5;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* Checkbox */
+
+.profile-form .profile-checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.profile-form .profile-checkbox input {
+  width: 15px;
+  height: 15px;
+  min-height: auto;
+  margin: 0;
+  accent-color: #315ef5;
+  cursor: pointer;
+}
+
+/* Save Button */
+
+.profile-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+
+  min-height: 38px;
+  padding: 9px 16px;
+
+  border: 1px solid #315ef5;
+  border-radius: 8px;
+  background: #315ef5;
+  color: #fff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 550;
+
+  cursor: pointer;
+  transition: background 0.2s ease,
+              border-color 0.2s ease,
+              box-shadow 0.2s ease,
+              opacity 0.2s ease;
+}
+
+.profile-save-button:hover:not(:disabled) {
+  background: #254bd5;
+  border-color: #254bd5;
+  box-shadow: 0 2px 6px rgba(49, 94, 245, 0.18);
+}
+
+.profile-save-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.profile-save-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* JSON Preview */
+
+.profile-json {
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid #e8edf5;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Feedback */
+
+.profile-error,
+.profile-success {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.profile-error {
+  color: #dc4444;
+}
+
+.profile-success {
+  color: #27834a;
+}
+
+/* Actions */
 
 .profile-actions {
   display: flex;
@@ -134,7 +290,7 @@
   padding: 9px 15px;
   border: 1px solid #fee2e2;
   border-radius: 8px;
-  background: #ffffff;
+  background: #fff;
   color: #dc4444;
   font-family: inherit;
   font-size: 13px;
@@ -147,7 +303,9 @@
   background: #fff1f1;
 }
 
-/* Responsive */
+/* =========================================
+   Responsive
+========================================= */
 
 @media (max-width: 768px) {
   .profile-header {
@@ -155,20 +313,33 @@
   }
 
   .profile-content {
-    padding: 24px 18px;
+    padding: 24px 18px 36px;
   }
 
   .profile-section {
-    padding: 19px;
+    padding: 20px;
   }
 }
 
 @media (max-width: 520px) {
+  .profile-header {
+    padding: 22px 18px;
+  }
+
   .profile-header h1 {
     font-size: 22px;
   }
 
   .profile-content {
-    padding: 18px 12px;
+    gap: 16px;
+    padding: 18px 12px 30px;
+  }
+
+  .profile-section {
+    padding: 17px;
+  }
+
+  .profile-save-button {
+    width: 100%;
   }
 }
