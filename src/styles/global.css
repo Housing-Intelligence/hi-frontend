@@ -1,0 +1,100 @@
+:root {
+  font-family: Inter, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --sidebar-width: 268px;
+
+  /* Brand Colors - 克制沉稳的钴蓝主色 */
+  --color-primary: #2b59ff;
+  --color-primary-hover: #1e46db;
+  --color-primary-soft: rgba(43, 89, 255, 0.08);
+  --color-primary-tint: rgba(43, 89, 255, 0.09);
+  --color-primary-border: rgba(43, 89, 255, 0.22);
+
+  /* Neutral Palette - 分层灰阶 */
+  --color-text: #111827;
+  --color-text-secondary: #4b5563;
+  --color-muted: #8c93a0;
+
+  --color-border: rgba(17, 24, 39, 0.07);
+  --color-border-strong: rgba(17, 24, 39, 0.13);
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f4f5f7;
+  --color-background: #f9fafb;
+  --color-danger: #dc2626;
+  --color-danger-soft: rgba(220, 38, 38, 0.08);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+
+  /* Layered Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-soft: 0 4px 20px rgba(17, 24, 39, 0.05), 0 1px 3px rgba(17, 24, 39, 0.03);
+  --shadow-focus: 0 0 0 3px rgba(43, 89, 255, 0.14);
+  --shadow-primary: 0 2px 8px rgba(43, 89, 255, 0.24);
+  --shadow-primary-hover: 0 4px 12px rgba(43, 89, 255, 0.3);
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-smooth: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 精致细滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 24, 39, 0.12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 24, 39, 0.24);
+}
