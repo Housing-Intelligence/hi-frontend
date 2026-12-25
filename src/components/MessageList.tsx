@@ -1,3 +1,7 @@
+
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { Sparkles, UserRound } from "lucide-react";
 import type { Message } from "../types/message";
 
 interface MessageListProps {
@@ -16,22 +20,44 @@ function MessageList({ messages }: MessageListProps) {
 
   return (
     <div className="message-list">
-      {messages.map((message) => (
-        <div
-          key={message.id}
-          className={`message-item ${
-            message.role === "USER" ? "user" : "assistant"
-          }`}
-        >
-          <span className="message-role">
-            {message.role === "USER" ? "You" : "Housing Intelligence"}
-          </span>
+      {messages.map((message) => {
+        const isUser = message.role === "USER";
 
-          <div className="message-bubble">
-            {message.content}
+        return (
+          <div
+            key={message.id}
+            className={`message-item ${isUser ? "user" : "assistant"}`}
+          >
+            <div className="message-heading">
+              <div
+                className={`message-avatar ${
+                  isUser ? "user-avatar" : "ai-avatar"
+                }`}
+              >
+                {isUser ? (
+                  <UserRound size={15} strokeWidth={2} />
+                ) : (
+                  <Sparkles size={15} strokeWidth={2} />
+                )}
+              </div>
+
+              <span className="message-role">
+                {isUser ? "You" : "Housing Intelligence"}
+              </span>
+            </div>
+
+            <div className="message-bubble">
+              {isUser ? (
+                message.content
+              ) : (
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {message.content}
+                </ReactMarkdown>
+              )}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
