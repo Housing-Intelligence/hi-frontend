@@ -1,3 +1,4 @@
+
 import {
   BrowserRouter,
   Routes,
@@ -7,22 +8,24 @@ import {
 
 import LoginPage from "./pages/LoginPage";
 import ChatPage from "./pages/ChatPage";
+import ProfilePage from "./pages/ProfilePage";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public routes */}
         <Route path="/login" element={<LoginPage />} />
 
-        {/* Protected routes */}
         <Route element={<ProtectedRoute />}>
           <Route path="/chat" element={<ChatPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
         </Route>
 
-        {/* Default route */}
-        <Route path="*" element={<Navigate to="/chat" replace />} />
+        <Route
+          path="*"
+          element={<Navigate to="/chat" replace />}
+        />
       </Routes>
     </BrowserRouter>
   );

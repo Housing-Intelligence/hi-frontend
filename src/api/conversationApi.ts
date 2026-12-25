@@ -3,6 +3,7 @@ import type { ApiResponse } from "../types/api";
 import type {
   Conversation,
   CreateConversationRequest,
+  UpdateConversationRequest,
 } from "../types/conversation";
 import type { Message } from "../types/message";
 
@@ -19,6 +20,18 @@ export const createConversation = async (
 ): Promise<Conversation> => {
   const response = await apiClient.post<ApiResponse<Conversation>>(
     "/conversations",
+    request
+  );
+
+  return response.data.data;
+};
+
+export const updateConversation = async (
+  conversationId: number,
+  request: UpdateConversationRequest
+): Promise<Conversation> => {
+  const response = await apiClient.put<ApiResponse<Conversation>>(
+    `/conversations/${conversationId}`,
     request
   );
 

@@ -23,14 +23,9 @@ function ChatInput({
 
     try {
       await onSend(content);
-
-      // Only clear the input if the user has not changed it
-      // while the request was being processed.
-      if (value === content) {
-        onChange("");
-      }
     } catch {
-      // Keep the input content so the user can retry.
+      // Keep the input content when sending fails.
+      // The parent component handles the error.
     }
   };
 
