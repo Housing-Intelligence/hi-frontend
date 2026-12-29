@@ -1,24 +1,6 @@
 name: Trigger centralized ECR build
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - docker/Dockerfile
-      - Dockerfile
-      - .dockerignore
-      - package*.json
-      - pnpm-lock.yaml
-      - yarn.lock
-      - index.html
-      - vite.config.*
-      - tsconfig*.json
-      - src/**
-      - public/**
-      - nginx.conf
-      - .github/workflows/trigger-central-ecr-build.yml
-
   workflow_dispatch:
     inputs:
       environment:
