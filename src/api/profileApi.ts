@@ -1,4 +1,4 @@
-import { apiClient } from "./client";
+import { authApiClient } from "./client";
 import type { ApiResponse } from "../types/api";
 import type {
   UserProfileResponse,
@@ -6,7 +6,7 @@ import type {
 } from "../types/profile.ts";
 
 export const getUserProfile = async (): Promise<UserProfileResponse> => {
-  const response = await apiClient.get<ApiResponse<UserProfileResponse>>(
+  const response = await authApiClient.get<ApiResponse<UserProfileResponse>>(
     "/users/me/profile"
   );
 
@@ -16,7 +16,7 @@ export const getUserProfile = async (): Promise<UserProfileResponse> => {
 export const updateUserProfile = async (
   request: UpdateUserProfileRequest
 ): Promise<UserProfileResponse> => {
-  const response = await apiClient.put<ApiResponse<UserProfileResponse>>(
+  const response = await authApiClient.put<ApiResponse<UserProfileResponse>>(
     "/users/me/profile",
     request
   );

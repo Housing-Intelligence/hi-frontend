@@ -1,17 +1,23 @@
+import { Sparkles } from "lucide-react";
 
 function ThinkingIndicator() {
   return (
-    <div className="thinking-indicator" role="status" aria-live="polite">
-      <div className="thinking-avatar">HI</div>
+    <div className="message-item assistant thinking-indicator">
+      <div className="message-heading">
+        <div className="message-avatar ai-avatar">
+          <Sparkles size={15} strokeWidth={2} />
+        </div>
+
+        <span className="message-role">
+          Housing Intelligence
+        </span>
+      </div>
 
       <div className="thinking-content">
-        <span className="thinking-label">Housing Intelligence</span>
-
-        <div className="thinking-animation">
+        <div className="thinking-animation" aria-label="AI is thinking">
           <span />
           <span />
           <span />
-          <span className="thinking-text">Analyzing your request...</span>
         </div>
       </div>
     </div>
